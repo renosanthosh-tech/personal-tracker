@@ -1,0 +1,118 @@
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    int choice, count = 0, i, found;
+    float amount[50], total;
+    char category[50][30];
+    char date[50][15];
+    char searchCategory[30];
+
+    while (1)
+    {
+        printf("\n===== PERSONAL EXPENSE TRACKER =====\n");
+        printf("1. Add Expense\n");
+        printf("2. View All Expenses\n");
+        printf("3. Search Expenses by Category\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                if (count == 50)
+                {
+                    printf("Expense list is full!\n");
+                }
+                else
+                {
+                    printf("Enter expense date (DD/MM/YYYY): ");
+                    scanf("%14s", date[count]);
+
+                    do
+                    {
+                        printf("Enter expense amount: ");
+                        scanf("%f", &amount[count]);
+
+                        if (amount[count] <= 0)
+                        {
+                            printf("Amount must be greater than 0!\n");
+                        }
+
+                    } while (amount[count] <= 0);
+
+                    printf("Enter expense category: ");
+                    scanf(" %29[^\n]", category[count]);
+
+                    count++;
+
+                    printf("Expense added successfully!\n");
+                }
+                break;
+
+            case 2:
+                if (count == 0)
+                {
+                    printf("No expenses recorded.\n");
+                }
+                else
+                {
+                    total = 0;
+
+                    printf("\nS.No.\tDate\t\tAmount\t\tCategory\n");
+                    printf("---------------------------------------------\n");
+
+                    for (i = 0; i < count; i++)
+                    {
+                        printf("%d\t%s\t%.2f\t\t%s\n",
+                               i + 1, date[i], amount[i], category[i]);
+
+                        total = total + amount[i];
+                    }
+
+                    printf("---------------------------------------------\n");
+                    printf("Total Expense = %.2f\n", total);
+                }
+                break;
+
+            case 3:
+                printf("Enter category to search: ");
+                scanf(" %29[^\n]", searchCategory);
+
+                found = 0;
+
+                printf("\nMatching Expenses:\n");
+                printf("S.No.\tDate\t\tAmount\t\tCategory\n");
+                printf("---------------------------------------------\n");
+
+                for (i = 0; i < count; i++)
+                {
+                    if (strcmp(category[i], searchCategory) == 0)
+                    {
+                        printf("%d\t%s\t%.2f\t\t%s\n",
+                               i + 1, date[i], amount[i], category[i]);
+
+                        found = 1;
+                    }
+                }
+
+                if (found == 0)
+                {
+                    printf("No expenses found in this category.\n");
+                }
+                break;
+
+            case 4:
+                printf("Thank you for using Personal Expense Tracker.\n");
+                return 0;
+
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    }
+
+    return 0;
+}
